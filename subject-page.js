@@ -37,12 +37,37 @@ if (learnGrid) {
   learnGrid.before(stepBar);
 }
 function progress() { try { return JSON.parse(localStorage.getItem('spaceSubjectProgress') || '[]'); } catch { return []; } }
+const completionCountKey = 'spaceSubjectCompletionCounts';
+const rewardKey = 'spaceCourseRewards';
+function completionCounts() {
+  let counts = {};
+  try { counts = JSON.parse(localStorage.getItem(completionCountKey) || '{}'); } catch { counts = {}; }
+  progress().forEach(subject => { if (!Number.isFinite(counts[subject]) || counts[subject] < 1) counts[subject] = 1; });
+  return counts;
+}
+function updateCourseRewards(counts) {
+  const allOnce = subjectOrder.every(subject => Number(counts[subject] || 0) >= 1);
+  const fullCourses = Math.min(...subjectOrder.map(subject => Number(counts[subject] || 0)));
+  const allTen = fullCourses >= 10;
+  let previous = {};
+  try { previous = JSON.parse(localStorage.getItem(rewardKey) || '{}'); } catch { previous = {}; }
+  const rewards = { mission: allOnce, mastery: allTen };
+  try {
+    localStorage.setItem(completionCountKey, JSON.stringify(counts));
+    localStorage.setItem(rewardKey, JSON.stringify(rewards));
+  } catch {}
+  return { rewards, fullCourses, newMission: allOnce && !previous.mission, newMastery: allTen && !previous.mastery };
+}
 function completeSubject(explanation) {
   const finished = progress();
   if (!finished.includes(currentSubject)) finished.push(currentSubject);
   localStorage.setItem('spaceSubjectProgress', JSON.stringify(finished));
+  const counts = completionCounts();
+  counts[currentSubject] = Number(counts[currentSubject] || 0) + 1;
+  const rewardResult = updateCourseRewards(counts);
   const next = subjectOrder[subjectOrder.indexOf(currentSubject) + 1];
-  say(`${explanation} ${next ? `${subjectNames[next]} is now available.` : 'All six subjects are complete.'}`);
+  const rewardMessage = [rewardResult.newMission ? 'Badge unlocked: Space Explorer.' : '', rewardResult.newMastery ? 'Badge unlocked: Course Master.' : ''].filter(Boolean).join(' ');
+  say(`${explanation} ${rewardMessage} ${next ? `${subjectNames[next]} is now available.` : 'All six subjects are complete.'}`.replace(/\s+/g, ' ').trim());
   const challenge = document.querySelector('.challenge');
   if (challenge) {
     challenge.classList.add('completed');

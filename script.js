@@ -23,6 +23,36 @@ function completedSubjects() {
   try { return JSON.parse(localStorage.getItem('spaceSubjectProgress') || '[]'); }
   catch { return []; }
 }
+const completionCountKey = 'spaceSubjectCompletionCounts';
+const rewardKey = 'spaceCourseRewards';
+function completionCounts() {
+  let counts = {};
+  try { counts = JSON.parse(localStorage.getItem(completionCountKey) || '{}'); } catch { counts = {}; }
+  completedSubjects().forEach(subject => { if (!Number.isFinite(counts[subject]) || counts[subject] < 1) counts[subject] = 1; });
+  return counts;
+}
+function renderCourseRewards() {
+  const panel = $('#course-rewards');
+  if (!panel) return;
+  const counts = completionCounts();
+  const fullCourses = Math.min(...subjectOrder.map(subject => Number(counts[subject] || 0)));
+  const rewards = { mission: fullCourses >= 1, mastery: fullCourses >= 10 };
+  try {
+    localStorage.setItem(completionCountKey, JSON.stringify(counts));
+    localStorage.setItem(rewardKey, JSON.stringify(rewards));
+  } catch {}
+  const runCount = $('#course-run-count');
+  if (runCount) runCount.textContent = `${Math.max(0, fullCourses)} OF 10 FULL COURSES`;
+  const missionProgress = $('[data-reward-progress="mission"]');
+  const masteryProgress = $('[data-reward-progress="mastery"]');
+  if (missionProgress) missionProgress.textContent = rewards.mission ? 'UNLOCKED' : 'COMPLETE ALL 6 SUBJECTS';
+  if (masteryProgress) masteryProgress.textContent = rewards.mastery ? 'UNLOCKED' : `${Math.max(0, fullCourses)}/10 FULL COURSES`;
+  $$('[data-reward]').forEach(badge => {
+    const unlocked = Boolean(rewards[badge.dataset.reward]);
+    badge.classList.toggle('unlocked', unlocked);
+    badge.setAttribute('aria-label', `${badge.querySelector('b')?.textContent || 'Course badge'}: ${unlocked ? 'unlocked' : 'locked'}`);
+  });
+}
 function subjectIsUnlocked(subject, progress = completedSubjects()) {
   const position = subjectOrder.indexOf(subject);
   return position <= 0 || subjectOrder.slice(0, position).every(previous => progress.includes(previous));
@@ -70,6 +100,7 @@ function refreshSubjectLinks() {
     nextLink.hidden = true;
   }
   if (certificate) certificate.hidden = finishedCount !== subjectOrder.length;
+  renderCourseRewards();
   $$('[data-subject]').forEach(link => {
     const subject = link.dataset.subject;
     const unlocked = subjectIsUnlocked(subject, progress);
