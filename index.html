@@ -64,6 +64,7 @@
         <div class="journey-bar" aria-hidden="true"><span id="journey-fill"></span></div>
         <a class="journey-next" id="next-subject-link" href="history.html">BEGIN WITH HISTORY + TEAMWORK →</a>
       </div>
+      <div class="planet-rewards-layout">
       <div class="planet-carousel" id="planet-carousel" aria-label="Six subject planets. Drag horizontally to rotate the orbit.">
         <div class="planet-track">
           <a class="subject-planet subject-card subject-history" href="history.html" data-subject="history" aria-label="History and Teamwork">
@@ -87,10 +88,6 @@
         </div>
         <div class="orbit-hint">DRAG TO ROTATE THE ORBIT</div>
       </div>
-      <div class="subject-message">Choose a subject and complete its activity to continue exploring.</div>
-      <div class="completion-certificate" id="completion-certificate" hidden>
-        <span class="certificate-star">✦</span><div><b>MISSION COMPLETE</b><span>All six subject activities are finished.</span></div>
-      </div>
       <section class="course-rewards" id="course-rewards" aria-labelledby="course-rewards-title">
         <div class="rewards-heading"><div><p class="eyebrow">REWARDS</p><h3 id="course-rewards-title">Earn your <span>badges.</span></h3></div><strong id="course-run-count">0 OF 10 FULL COURSES</strong></div>
         <div class="reward-grid">
@@ -102,27 +99,39 @@
           </article>
         </div>
       </section>
+      </div>
+      <div class="subject-message">Choose a subject and complete its activity to continue exploring.</div>
+      <div class="completion-certificate" id="completion-certificate" hidden>
+        <span class="certificate-star">✦</span><div><b>MISSION COMPLETE</b><span>All six subject activities are finished.</span></div>
+      </div>
     </section>
   </main>
 
   <footer class="footer shell"><div class="brand"><span class="brand-mark">✦</span><span><b>SPACE</b><em>EXPLORATION</em></span></div><p>Spacecraft depend on many kinds of knowledge working together.</p><span class="footer-code">SUBJECTS CONNECT IN SPACE EXPLORATION</span></footer>
   <style>
-    .course-rewards{margin-top:28px;padding:22px;background:#111024;border:2px solid #3d356c;box-shadow:4px 5px 0 #05040f}
-    .rewards-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+    .planet-rewards-layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:22px;align-items:stretch}
+    .planet-rewards-layout .planet-carousel{margin-top:0}
+    .course-rewards{margin:0;padding:20px 14px;background:#111024;border:2px solid #3d356c;box-shadow:4px 5px 0 #05040f;display:flex;flex-direction:column;justify-content:center}
+    .rewards-heading{display:flex;align-items:start;flex-direction:column;gap:8px;margin-bottom:15px}
     .rewards-heading h3{margin:0;font:400 27px 'Bungee',sans-serif;color:var(--paper)}
     .rewards-heading h3 span{color:var(--lime)}
     .rewards-heading .eyebrow{margin-bottom:8px;color:var(--blue)}
-    .rewards-heading>strong{color:var(--lime);font:700 10px 'Space Mono',monospace}
-    .reward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .course-badge{display:flex;align-items:center;gap:13px;min-height:88px;padding:13px;background:#191634;border:1px solid #4b4380;color:#77728d;opacity:.62;filter:saturate(.45);transition:.25s}
-    .course-badge.unlocked{border-color:var(--lime);color:var(--paper);opacity:1;filter:none;box-shadow:0 0 0 1px rgba(215,243,106,.22),0 0 18px rgba(215,243,106,.12)}
-    .course-badge-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border:2px solid #625b86;border-radius:50%;color:#77728d;font-size:27px;background:#0b0a16}
-    .course-badge.unlocked .course-badge-icon{border-color:var(--lime);color:var(--lime);background:#242044;text-shadow:0 0 9px var(--lime)}
-    .course-badge div{display:flex;flex-direction:column;gap:4px}
+    .rewards-heading>strong{color:var(--lime);font:700 9px 'Space Mono',monospace}
+    .reward-grid{display:grid;grid-template-columns:1fr;gap:14px}
+    .course-badge{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:175px;padding:22px 12px 18px;background:linear-gradient(145deg,#242044,#14122b);border:0;color:#77728d;opacity:.62;filter:saturate(.45);clip-path:polygon(50% 0,63% 8%,79% 5%,90% 18%,100% 31%,94% 50%,100% 69%,90% 82%,79% 95%,63% 92%,50% 100%,37% 92%,21% 95%,10% 82%,0 69%,6% 50%,0 31%,10% 18%,21% 5%,37% 8%);transition:.25s}
+    .course-badge::before{content:"";position:absolute;inset:7px;border:1px solid #5c5485;clip-path:inherit;pointer-events:none}
+    .course-badge.unlocked{background:radial-gradient(circle at 50% 32%,#504193,#21183f 58%,#15122c);color:var(--paper);opacity:1;filter:none;box-shadow:0 0 0 1px rgba(215,243,106,.22),0 0 18px rgba(215,243,106,.12)}
+    .course-badge.unlocked::before{border-color:var(--lime)}
+    .course-badge-icon{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;border:4px double #625b86;border-radius:50%;color:#77728d;font-size:32px;background:conic-gradient(#262043 0 25%,#17152f 25% 50%,#262043 50% 75%,#17152f 75%);box-shadow:0 0 0 5px #0c0b1c,0 4px 0 #080712;text-shadow:0 1px 0 #070711}
+    .course-badge-icon::after{content:"";position:absolute;z-index:0;bottom:-22px;width:32px;height:27px;background:#4d4675;clip-path:polygon(0 0,100% 0,78% 100%,50% 73%,22% 100%)}
+    .course-badge.unlocked .course-badge-icon{border-color:var(--lime);color:var(--lime);background:conic-gradient(#8170e4 0 25%,#504193 25% 50%,#8170e4 50% 75%,#504193 75%);box-shadow:0 0 0 5px #0c0b1c,0 0 16px rgba(215,243,106,.55),0 4px 0 #080712;text-shadow:0 0 9px var(--lime)}
+    .course-badge.unlocked .course-badge-icon::after{background:var(--orange)}
+    .course-badge div{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px}
     .course-badge b{font:700 10px 'Space Mono',monospace;color:inherit}
     .course-badge span{font-size:12px;line-height:1.3;color:#aaa5b5}
     .course-badge small{color:var(--lime);font:700 8px 'Space Mono',monospace}
-    @media(max-width:600px){.reward-grid{grid-template-columns:1fr}.rewards-heading{align-items:start;flex-direction:column;gap:10px}}
+    @media(max-width:900px){.planet-rewards-layout{grid-template-columns:1fr}.course-rewards{margin-top:22px}.reward-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.reward-grid{grid-template-columns:1fr}}
   </style>
   <script src="script.js"></script>
 </body>
