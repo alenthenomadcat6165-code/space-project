@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Science and Space Exploration</title>
+  <link rel="stylesheet" href="subject-page.css">
+</head>
+<body class="page-science" data-activity="science">
+  <header class="topbar shell">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><b>SPACE</b><em>EXPLORATION</em></span></a>
+    <span class="page-code">SCIENCE</span>
+    <a class="back-link" href="index.html#subjects">← SUBJECTS</a>
+  </header>
+  <main class="shell">
+    <section class="subject-hero">
+      <div>
+        <p class="eyebrow">SCIENCE IN SPACE EXPLORATION</p>
+        <h1>Science explains<br><span>rocket motion.</span></h1>
+        <p class="intro">Rocket engines use chemical reactions. When gases leave an engine at high speed, the rocket moves in the opposite direction. This page models the idea with a simple, safe activity.</p>
+      </div>
+      <div class="hero-badge"><div class="badge-icon">⚗</div><span class="badge-label">REACTION MODEL</span></div>
+    </section>
+    <section class="learn-grid">
+      <article class="learn-card"><b>MATTER</b><h2>Understanding materials</h2><p>Elements are the basic materials that make up everything around us.</p></article>
+      <article class="learn-card"><b>REACTIONS</b><h2>Observing changes</h2><p>Chemical reactions can produce heat, light, and gases.</p></article>
+      <article class="learn-card"><b>FORCES</b><h2>Explaining motion</h2><p>Forces change the motion of objects, including spacecraft.</p></article>
+    </section>
+    <section class="challenge science-challenge">
+      <div class="challenge-heading">
+        <div><p class="eyebrow">INTERACTIVE EXAMPLE</p><h2>Build a <span>reaction.</span></h2></div>
+        <p>Set the amount of each material, pour them into the tube, and compare how the mixture changes when an oxidizer meets a fuel.</p>
+      </div>
+      <div class="science-lab">
+        <div class="reaction-station">
+          <div class="tube-label"><span>REACTION TUBE 01</span><strong id="reaction-state">READY</strong></div>
+          <div class="reaction-tube" id="reaction-tube" aria-label="Reaction tube">
+            <div class="tube-liquid" id="tube-liquid"></div>
+            <div class="reaction-bubble bubble-a"></div>
+            <div class="reaction-bubble bubble-b"></div>
+            <div class="tube-readout"><strong id="reaction-power">0%</strong><span>ENERGY</span></div>
+          </div>
+          <p class="tube-note" id="tube-note">The tube is empty. Add materials to begin.</p>
+        </div>
+        <div class="science-controls">
+          <div class="science-substances">
+            <label class="science-substance substance-oxygen" data-substance="oxygen"><span class="substance-icon">O₂</span><span class="substance-name">Oxygen</span><input class="science-amount" type="range" min="0" max="100" step="5" value="0" aria-label="Oxygen amount"><output>0%</output></label>
+            <label class="science-substance substance-hydrogen" data-substance="hydrogen"><span class="substance-icon">H₂</span><span class="substance-name">Hydrogen</span><input class="science-amount" type="range" min="0" max="100" step="5" value="0" aria-label="Hydrogen amount"><output>0%</output></label>
+            <label class="science-substance substance-methane" data-substance="methane"><span class="substance-icon">CH₄</span><span class="substance-name">Methane</span><input class="science-amount" type="range" min="0" max="100" step="5" value="0" aria-label="Methane amount"><output>0%</output></label>
+            <label class="science-substance substance-water" data-substance="water"><span class="substance-icon">H₂O</span><span class="substance-name">Water</span><input class="science-amount" type="range" min="0" max="100" step="5" value="0" aria-label="Water amount"><output>0%</output></label>
+            <label class="science-substance substance-nitrogen" data-substance="nitrogen"><span class="substance-icon">N₂</span><span class="substance-name">Nitrogen</span><input class="science-amount" type="range" min="0" max="100" step="5" value="0" aria-label="Nitrogen amount"><output>0%</output></label>
+          </div>
+          <div class="science-actions"><button class="action-button" id="science-pour">POUR INTO TUBE</button><button class="action-button secondary-action" id="science-mix">START REACTION</button><button class="text-action" id="science-reset">EMPTY TUBE</button></div>
+          <p class="science-hint">Oxygen with hydrogen or methane creates a different reaction. Water and nitrogen change the mixture without acting as fuels.</p>
+        </div>
+      </div>
+      <p class="challenge-result" id="challenge-result">Set at least two amounts, then pour them into the tube.</p>
+    </section>
+  </main>
+  <footer class="footer shell"><span>SPACE EXPLORATION</span><a href="language.html">READING + WRITING →</a></footer>
+  <script src="subject-page.js"></script>
+</body>
+</html>

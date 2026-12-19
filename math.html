@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Math and Space Exploration</title>
+  <link rel="stylesheet" href="subject-page.css?v=math-simple-3">
+  <style>
+    .trajectory-simulator .rocket-body{position:static;width:20px;height:39px;left:auto;top:auto;border:0;background:none;box-shadow:none}
+    .trajectory-simulator .rocket-nose,.trajectory-simulator .rocket-fin,.trajectory-simulator .rocket-engine,.trajectory-simulator .rocket-window{position:static;width:auto;height:auto;left:auto;top:auto;border:0;background:none;box-shadow:none}
+    .trajectory-simulator .launch-pad{transform:none}
+  </style>
+</head>
+<body class="page-math" data-activity="math">
+  <header class="topbar shell">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><b>SPACE</b><em>EXPLORATION</em></span></a>
+    <span class="page-code">MATH</span>
+    <a class="back-link" href="index.html#subjects">← SUBJECTS</a>
+  </header>
+  <main class="shell">
+    <section class="subject-hero">
+      <div>
+        <p class="eyebrow">MATH IN SPACE EXPLORATION</p>
+        <h1>Test a <span>trajectory.</span></h1>
+        <p class="intro">Set the pitch-over and fuel, then watch one rocket follow its calculated path from a launch pad.</p>
+      </div>
+      <div class="hero-badge"><div class="badge-icon">⌁</div><span class="badge-label">FLIGHT MODEL</span></div>
+    </section>
+    <section class="challenge math-challenge">
+      <div class="challenge-heading">
+        <div><p class="eyebrow">INTERACTIVE EXAMPLE</p><h2>Test a <span>trajectory.</span></h2></div>
+        <p>A real launch starts vertically, pitches over gradually, and builds horizontal speed.</p>
+      </div>
+      <div class="math-controls">
+        <label><span>PITCH-OVER FROM VERTICAL</span><output id="angle-value">5°</output><input id="angle" type="range" min="1" max="15" value="5"></label>
+        <label><span>FUEL LOAD</span><output id="fuel-value">70%</output><input id="fuel" type="range" min="20" max="100" value="70"></label>
+        <button class="action-button" id="math-launch">LAUNCH ROCKET</button>
+      </div>
+      <div class="trajectory-simulator ground-view" id="trajectory-simulator">
+        <div class="flight-readout"><span>FLIGHT STATUS</span><strong id="flight-status">READY ON PAD</strong></div>
+        <svg id="trajectory-stage" viewBox="0 0 560 280" role="img" aria-label="Rocket trajectory from a flat launch pad">
+          <defs><filter id="rocket-glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <rect class="space-field" x="0" y="0" width="560" height="280"/>
+          <g class="launch-scene"><rect class="launch-sky" x="0" y="0" width="560" height="220"/><rect class="launch-ground" x="0" y="220" width="560" height="60"/><path class="launch-horizon" d="M0 220H560"/></g>
+          <path class="planned-trajectory" id="planned-trajectory" d="M280 205 C280 145 325 70 380 90 C435 120 480 105 520 130"/>
+          <g class="launch-pad"><rect x="255" y="214" width="50" height="7"/><path d="M260 221v12M300 221v12M245 233h70"/></g>
+          <g class="crash-effects" id="crash-effects" aria-hidden="true">
+            <g class="crash-flames" id="crash-flames">
+              <circle cx="416" cy="216" r="9"/><circle cx="428" cy="209" r="6"/><circle cx="438" cy="218" r="8"/>
+              <path d="M422 222Q430 194 437 222Q430 214 422 222Z"/>
+            </g>
+            <g class="debris" id="debris" transform="translate(428 220)">
+              <path class="debris-piece debris-a" d="M0 0l-13-13 5-4 14 9z"/><path class="debris-piece debris-b" d="M0 0l14-15 5 4-15 14z"/>
+              <rect class="debris-piece debris-c" x="-4" y="-4" width="8" height="5" rx="1"/><path class="debris-piece debris-d" d="M0 0l-4 17-5-2 5-18z"/>
+              <circle class="debris-piece debris-e" cx="0" cy="0" r="3"/>
+            </g>
+            <g class="mushroom-cloud" id="mushroom-cloud" transform="translate(428 220)">
+              <path class="cloud-stem" d="M-6 0C-11-17-8-32-15-46H15C8-32 11-17 6 0Z"/>
+              <circle class="cloud-cap cloud-cap-a" cx="-16" cy="-53" r="16"/><circle class="cloud-cap cloud-cap-b" cx="0" cy="-64" r="22"/><circle class="cloud-cap cloud-cap-c" cx="18" cy="-52" r="17"/>
+            </g>
+          </g>
+          <g class="rocket-sprite" id="rocket-sprite" transform="translate(280 205) scale(.42)" filter="url(#rocket-glow)">
+            <path class="rocket-flame" d="M-9 20Q0 57 9 20Q0 30-9 20Z"/>
+            <path class="rocket-fin" d="M-10 7-24 20-10 21Z"/><path class="rocket-fin" d="M10 7 24 20 10 21Z"/>
+            <rect class="rocket-body" x="-10" y="-17" width="20" height="39" rx="9"/><path class="rocket-nose" d="M-10-16Q0-37 10-16Z"/>
+            <circle class="rocket-window" cx="0" cy="-5" r="4"/><path class="rocket-panel" d="M-7 5h14M-7 11h14"/><rect class="rocket-engine" x="-7" y="18" width="14" height="8" rx="3"/>
+          </g>
+          <text class="stage-caption" x="14" y="267">FLAT-PAD ASCENT / TRAJECTORY MODEL</text>
+        </svg>
+      </div>
+      <p class="flight-data"><strong>REFERENCE PROFILE</strong>Vertical rise → gradual pitch-over → horizontal acceleration. The curved line is the planned flight path.</p>
+      <p class="challenge-result" id="challenge-result">Set the controls and launch when ready.</p>
+    </section>
+  </main>
+  <footer class="footer shell"><span>Math fact: a small change in angle can change a spacecraft’s path.</span><a href="tech.html">ENGINEERING + TECHNOLOGY →</a></footer>
+  <script src="subject-page.js?v=math-simple-5"></script>
+</body>
+</html>

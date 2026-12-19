@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Engineering and Technology in Space Exploration</title>
+  <link rel="stylesheet" href="subject-page.css?v=route-1">
+</head>
+<body class="page-tech" data-activity="tech">
+  <header class="topbar shell">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><b>SPACE</b><em>EXPLORATION</em></span></a>
+    <span class="page-code">ENGINEERING + TECHNOLOGY</span>
+    <a class="back-link" href="index.html#subjects">← SUBJECTS</a>
+  </header>
+
+  <main class="shell">
+    <section class="subject-hero">
+      <div>
+        <p class="eyebrow">ENGINEERING AND TECHNOLOGY IN SPACE EXPLORATION</p>
+        <h1>Guide a <span>rocket.</span></h1>
+        <p class="intro">Plan a safe flight through an asteroid field. A good route keeps the spacecraft clear of hazards and reaches the beacon at the end.</p>
+      </div>
+      <div class="hero-badge"><div class="badge-icon">⌘</div><span class="badge-label">FLIGHT CONTROL</span></div>
+    </section>
+
+    <section class="learn-grid">
+      <article class="learn-card"><b>SYSTEMS</b><h2>Read the field</h2><p>Engineers map hazards before choosing a safe direction.</p></article>
+      <article class="learn-card"><b>PROGRAMMING</b><h2>Plan the route</h2><p>A flight computer turns a sequence of points into movement.</p></article>
+      <article class="learn-card"><b>TESTING</b><h2>Check the path</h2><p>One collision can end a mission, so the route must be tested first.</p></article>
+    </section>
+
+    <section class="challenge route-challenge">
+      <div class="challenge-heading">
+        <div><p class="eyebrow">INTERACTIVE EXAMPLE</p><h2>Draw the <span>safest route.</span></h2></div>
+        <p>Press at START, drag around every asteroid, and release at the DOCK beacon. Then test the flight plan.</p>
+      </div>
+
+      <div class="route-instructions" aria-label="Route instructions">
+        <span><b>1</b> Start on the launch pad.</span>
+        <span><b>2</b> Draw one continuous line.</span>
+        <span><b>3</b> Avoid every asteroid.</span>
+        <span><b>4</b> Finish at the beacon.</span>
+      </div>
+
+      <div class="route-board-shell">
+        <svg id="route-board" class="route-board" viewBox="0 0 900 460" role="img" aria-label="Asteroid field with a launch point and destination beacon">
+          <defs>
+            <pattern id="route-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6de0e4" stroke-opacity=".12"/></pattern>
+            <filter id="route-glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect class="route-space" x="0" y="0" width="900" height="460"/>
+          <rect class="route-grid" x="0" y="0" width="900" height="460"/>
+          <g class="route-stars" aria-hidden="true"><circle cx="140" cy="72" r="2"/><circle cx="362" cy="56" r="2"/><circle cx="555" cy="190" r="2"/><circle cx="760" cy="320" r="2"/><circle cx="846" cy="150" r="2"/><circle cx="92" cy="230" r="1.5"/><circle cx="682" cy="52" r="1.5"/></g>
+
+          <g class="asteroid-field" aria-label="Asteroid hazards">
+            <g class="asteroid" data-x="224" data-y="315" data-r="39"><circle cx="224" cy="315" r="39"/><path d="M194 303l17-17 19 5 18 18-9 27-24 11-25-17z"/><circle cx="211" cy="305" r="7"/><circle cx="239" cy="329" r="5"/></g>
+            <g class="asteroid" data-x="258" data-y="142" data-r="34"><circle cx="258" cy="142" r="34"/><path d="M232 128l18-18 26 8 12 25-18 25-29-4-17-18z"/><circle cx="269" cy="133" r="6"/><circle cx="249" cy="157" r="4"/></g>
+            <g class="asteroid" data-x="431" data-y="232" data-r="46"><circle cx="431" cy="232" r="46"/><path d="M395 215l20-24 35 4 25 28-19 37-35 10-30-24z"/><circle cx="418" cy="215" r="8"/><circle cx="452" cy="249" r="6"/><path d="M401 245l17-8 18 5"/></g>
+            <g class="asteroid" data-x="509" data-y="92" data-r="33"><circle cx="509" cy="92" r="33"/><path d="M486 78l20-17 24 9 14 26-21 22-29-7-12-18z"/><circle cx="521" cy="87" r="6"/><circle cx="497" cy="103" r="4"/></g>
+            <g class="asteroid" data-x="622" data-y="300" data-r="42"><circle cx="622" cy="300" r="42"/><path d="M588 286l21-21 31 4 19 25-15 34-32 9-28-20z"/><circle cx="613" cy="286" r="7"/><circle cx="642" cy="314" r="5"/></g>
+            <g class="asteroid" data-x="704" data-y="165" data-r="35"><circle cx="704" cy="165" r="35"/><path d="M677 151l20-19 27 9 12 25-17 25-28-5-17-18z"/><circle cx="713" cy="157" r="6"/><circle cx="694" cy="178" r="4"/></g>
+          </g>
+
+          <g class="route-start" aria-label="Launch point"><circle cx="80" cy="380" r="19"/><path d="M58 399h44M66 399v14M94 399v14M52 413h55"/><path d="M80 370v-23"/><path d="M80 347l-7 10h14z"/><text x="45" y="442">START</text></g>
+          <g class="route-goal" aria-label="Destination beacon"><circle cx="820" cy="80" r="28"/><circle cx="820" cy="80" r="12"/><path d="M820 43v-14M820 131v14M783 80h-14M857 80h14"/><text x="786" y="128">DOCK</text></g>
+          <path id="route-trace" class="route-trace" d="" aria-hidden="true"/>
+          <g id="route-hit" class="route-hit" aria-hidden="true"><circle cx="0" cy="0" r="18"/><path d="M-10-10l20 20M10-10L-10 10"/></g>
+          <g id="route-explosion" class="route-explosion" aria-hidden="true"><circle class="route-explosion-core" cx="0" cy="0" r="10"/><circle class="route-explosion-ring" cx="0" cy="0" r="18"/><path class="route-explosion-flare" d="M0-12L5-31 11-13 27-23 17-6 35-3 16 5 27 20 9 12 5 31 0 13-9 26-12 10-29 16-16 3-33-7-14-7Z"/><path class="route-explosion-debris" d="M-18-16l-10-13M20-12l17-18M-24 8l-21 7M19 16l22 12"/></g>
+          <g id="route-rocket" class="route-rocket" transform="translate(80 380) rotate(-25)" aria-hidden="true"><path class="route-rocket-flame" d="M-6 16Q0 38 6 16Q0 22-6 16Z"/><path class="route-rocket-fin" d="M-7 7-17 17-7 19ZM7 7 17 17 7 19Z"/><rect x="-8" y="-16" width="16" height="34" rx="7"/><path class="route-rocket-nose" d="M-8-15Q0-30 8-15Z"/><circle cx="0" cy="-6" r="3"/></g>
+          <text class="route-caption" x="18" y="25">ASTEROID FIELD / GUIDANCE TEST</text>
+        </svg>
+      </div>
+
+      <div class="route-actions">
+        <button class="action-button" id="check-route">TEST FLIGHT PATH</button>
+        <button class="choice" id="clear-route">CLEAR ROUTE</button>
+        <div class="route-status"><span>FLIGHT STATUS</span><strong id="route-status">READY TO DRAW</strong></div>
+      </div>
+      <p class="challenge-result" id="challenge-result">Draw from START to DOCK without touching an asteroid.</p>
+    </section>
+  </main>
+
+  <footer class="footer shell"><span>SPACE EXPLORATION</span><a href="language.html">READING + WRITING →</a></footer>
+  <style>
+    .route-explosion{opacity:0;pointer-events:none}
+    .route-explosion.visible{opacity:1}
+    .route-explosion-core{fill:#fff0a6;stroke:#ff714b;stroke-width:3}
+    .route-explosion-ring{fill:none;stroke:#ff714b;stroke-width:4}
+    .route-explosion-flare{fill:#ff714b;stroke:#fff0a6;stroke-width:2;stroke-linejoin:round}
+    .route-explosion-debris{fill:none;stroke:#aaa5b5;stroke-width:5;stroke-linecap:round}
+    .route-goal{animation:none!important;transform:none!important}
+    .route-explosion.visible .route-explosion-core{animation:route-explosion-core-burst .9s ease-out forwards;transform-box:fill-box;transform-origin:center}
+    .route-explosion.visible .route-explosion-ring{animation:route-explosion-ring-burst .9s ease-out forwards;transform-box:fill-box;transform-origin:center}
+    .route-explosion.visible .route-explosion-flare{animation:route-explosion-flare-burst .9s ease-out forwards;transform-box:fill-box;transform-origin:center}
+    .route-explosion.visible .route-explosion-debris{animation:route-explosion-debris-burst .9s ease-out forwards;transform-box:fill-box;transform-origin:center}
+    @keyframes route-explosion-core-burst{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.3);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(.7);opacity:0}}
+    @keyframes route-explosion-ring-burst{0%{transform:scale(.2);opacity:0}30%{transform:scale(.9);opacity:1}100%{transform:scale(2.2);opacity:0}}
+    @keyframes route-explosion-flare-burst{0%{transform:scale(.2);opacity:0}22%{transform:scale(1.2);opacity:1}100%{transform:scale(1.5);opacity:0}}
+    @keyframes route-explosion-debris-burst{0%{transform:scale(.2);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1.35);opacity:0}}
+  </style>
+  <script src="subject-page.js?v=route-3"></script>
+</body>
+</html>

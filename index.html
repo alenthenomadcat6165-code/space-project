@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore how six school subjects contribute to space exploration." />
+  <title>Space Exploration Through Six Subjects</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="topbar shell">
+    <a class="brand" href="#top" aria-label="Space exploration home">
+      <span class="brand-mark">✦</span>
+      <span><b>SPACE</b><em>EXPLORATION</em></span>
+    </a>
+    <nav class="main-nav" aria-label="Subjects">
+      <a href="history.html" data-subject="history">TEAMWORK</a>
+      <a href="art.html" data-subject="art">ART</a>
+      <a href="science.html" data-subject="science">SCIENCE</a>
+      <a href="math.html" data-subject="math">MATH</a>
+      <a href="tech.html" data-subject="tech">TECH</a>
+      <a href="language.html" data-subject="language">READING</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span> SPACE EXPLORATION</p>
+        <h1>Space exploration<br /><span>uses many subjects.</span></h1>
+        <p class="hero-intro">Mathematics, science, language, art, engineering, and history all contribute to the work of exploring space.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#subjects">VIEW SUBJECTS <span>→</span></a>
+        </div>
+        <div class="hero-stats" aria-label="Mission stats">
+          <div><strong>06</strong><span>SUBJECTS</span></div>
+          <div><strong>01</strong><span>SHARED GOAL</span></div>
+          <div><strong>∞</strong><span>QUESTIONS</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Pixel art rocket launching toward a planet">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="planet planet-purple"><span></span></div>
+        <div class="rocket-wrap">
+          <div class="rocket-shadow"></div>
+          <div class="rocket">
+            <div class="rocket-window"></div><div class="rocket-fin fin-left"></div><div class="rocket-fin fin-right"></div>
+            <div class="rocket-flame"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="satellite"><i></i><i></i><b></b></div>
+        <div class="art-label label-coord">N 34° 02' // E 118° 14'</div>
+        <div class="art-label label-status">EXPLORATION IN PROGRESS</div>
+      </div>
+    </section>
+
+    <section class="section shell" id="subjects">
+      <div class="section-heading"><div><p class="eyebrow">THE SUBJECTS</p><h2>Six ways to understand<br /><span>space exploration.</span></h2></div><p class="section-note">Each subject contributes<br />a different kind of knowledge.</p></div>
+      <div class="journey-strip" aria-live="polite">
+        <div><span class="journey-label">JOURNEY PROGRESS</span><strong id="journey-count">0 OF 6 SUBJECTS COMPLETE</strong></div>
+        <div class="journey-bar" aria-hidden="true"><span id="journey-fill"></span></div>
+        <a class="journey-next" id="next-subject-link" href="history.html">BEGIN WITH HISTORY + TEAMWORK →</a>
+      </div>
+      <div class="planet-carousel" id="planet-carousel" aria-label="Six subject planets. Drag horizontally to rotate the orbit.">
+        <div class="planet-track">
+          <a class="subject-planet subject-card subject-history" href="history.html" data-subject="history" aria-label="History and Teamwork">
+            <span class="planet-sphere"><i></i><b></b></span><span class="planet-label"><small>01</small><strong>History + Teamwork</strong><em>Learn from missions and people.</em></span>
+          </a>
+          <a class="subject-planet subject-card subject-art" href="art.html" data-subject="art" aria-label="Art and Design">
+            <span class="planet-sphere"><i></i><b></b></span><span class="planet-label"><small>02</small><strong>Art + Design</strong><em>Shape useful spacecraft.</em></span>
+          </a>
+          <a class="subject-planet subject-card subject-science" href="science.html" data-subject="science" aria-label="Science">
+            <span class="planet-sphere"><i></i><b></b></span><span class="planet-label"><small>03</small><strong>Science</strong><em>Understand fuel and motion.</em></span>
+          </a>
+          <a class="subject-planet subject-card subject-math" href="math.html" data-subject="math" aria-label="Math">
+            <span class="planet-sphere"><i></i><b></b></span><span class="planet-label"><small>04</small><strong>Math</strong><em>Plot a safe flight path.</em></span>
+          </a>
+          <a class="subject-planet subject-card subject-tech" href="tech.html" data-subject="tech" aria-label="Engineering and Technology">
+            <span class="planet-sphere"><i></i><b></b></span><span class="planet-label"><small>05</small><strong>Engineering + Tech</strong><em>Build and program systems.</em></span>
+          </a>
+          <a class="subject-planet subject-card subject-language" href="language.html" data-subject="language" aria-label="Reading and Writing">
+            <span class="planet-sphere"><i></i><b></b></span><span class="planet-label"><small>06</small><strong>Reading + Writing</strong><em>Record what space reveals.</em></span>
+          </a>
+        </div>
+        <div class="orbit-hint">DRAG TO ROTATE THE ORBIT</div>
+      </div>
+      <div class="subject-message">Choose a subject and complete its activity to continue exploring.</div>
+      <div class="completion-certificate" id="completion-certificate" hidden>
+        <span class="certificate-star">✦</span><div><b>MISSION COMPLETE</b><span>All six subject activities are finished.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><div class="brand"><span class="brand-mark">✦</span><span><b>SPACE</b><em>EXPLORATION</em></span></div><p>Spacecraft depend on many kinds of knowledge working together.</p><span class="footer-code">SUBJECTS CONNECT IN SPACE EXPLORATION</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
